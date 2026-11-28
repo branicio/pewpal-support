@@ -17,9 +17,16 @@
 
 /* ------------------------------------------------------------------ fonts */
 
-@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-latin.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
-@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-italic-latin.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:"Inter";src:url("fonts/Inter-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+/* Google Fonts' own latin / latin-ext split (EB Garamond v33, Inter v20), with Google's
+   unicode-range for each, so a browser downloads the latin-ext file only on a page that
+   uses one of its characters: in practice the Polish section (ą ć ę ł ń ś ź ż and their
+   capitals; ó, „ ” and – are in latin). See README, "Self-hosted fonts". */
+@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-latin-ext.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-latin.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-italic-latin-ext.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url("fonts/EBGaramond-italic-latin.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Inter";src:url("fonts/Inter-latin-ext.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Inter";src:url("fonts/Inter-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 /* ----------------------------------------------------------------- tokens */
 
@@ -443,38 +450,43 @@ strong, b { font-weight: 600; }
   background: var(--gold-soft);
 }
 
-/* Six tabs (EN/PT/ES/FR/IT/DE) at the default 16px side padding are 315px wide.
-   Measured 2026-11-03 at every width from 320 to 1280px, in each of the six
-   languages (their nav labels differ in length), against the five-tab
-   version (whose own rules were 11px up to 960px and 6px up to 460px):
-   - Desktop: the nav (brand + links + tabs) is one 69px row only while the
-     tablist is narrow enough. Six tabs at 16px wrap it to 105px up to 996px
-     in English and up to 1059px in French, the longest label set. 7px side
-     padding up to 1079px (where .wrap reaches its 1080px max width) gives
-     207px, under the five-tab 212px, so the one-row nav starts where it did
-     or earlier in every language (English ~889px, French ~952px, German
-     ~934px).
-   - 320–460px: the tablist must fit beside the brand (the budget is 167px at
-     360px, 182px at 375px). Six tabs at the five-tab 6px are 195px, which
-     dropped the tablist to its own row at 355–389px (sticky nav 145px ->
-     193px). 4px side padding, a 1px gap and 0.08em letter-spacing (from
-     0.14em; two capitals need little tracking) give 161px, under the
-     five-tab 162px. min-width keeps every tab at least 24px wide (the
-     narrowest, "IT", is exactly 24x39px), the WCAG 2.5.8 minimum without
-     relying on its spacing exception. At 320px the tablist takes its own
-     row, as it always has.
-   In no language is the nav taller than the five-tab version at any width
-   from 320 to 1280px (in all five it is lower at 354px, and French is lower
-   at 961–1006px), with no horizontal overflow. */
+/* Seven tabs (EN/PT/ES/FR/IT/DE/PL). The six-tab rules (7px side padding up to
+   1079px; 4px, a 1px gap and 0.08em tracking up to 460px) give 240px and 186px
+   with a seventh tab, and the six-tab 16px gives 366px above 1079px.
+   Measured 2026-11-28 in headless Brave at every width from 320 to 1280px, in
+   each of the seven languages (their nav labels differ in length), against the
+   six-tab version (b295ce0), that wrapped the nav (69px -> 105px) at 889–921px
+   in English, 952–984px in French, 934–967px in German, and above 1079px in
+   French and German, and dropped the tablist to its own row at 354–378px
+   (sticky nav 145px -> 193px). Now:
+   - 1080px and up: 11px side padding, 296px (six tabs at 16px were 315px).
+   - 461–1079px: 4px side padding, 0.1em tracking and a 24px min-width, 194px
+     (six tabs: 207px), so the one-row nav starts about 12px earlier than it
+     did in every language (English 877px, French 939px, German 922px, Polish
+     877px).
+   - 320–460px: no gap, 3px side padding, 2px tablist padding, 0.06em tracking,
+     174px; the brand row there also takes a 7px column gap (from 18px) and a
+     9px gap between the icon and the name (from 11px). The tablist then keeps
+     the brand's row from 354px, as the five- and six-tab versions did. At 320px it
+     takes its own row, as it always has.
+   min-width keeps every tab at least 24px wide at every width (the narrowest
+   is 24x39px), the WCAG 2.5.8 minimum without its spacing exception. In no
+   language is the nav taller than the six-tab version at any width from 320
+   to 1280px (it is 2px lower at 320–460px), with no horizontal overflow. */
+@media (min-width: 1080px) {
+  .langtabs [role="tab"], .langtabs .langtab { padding-left: 11px; padding-right: 11px; }
+}
 @media (max-width: 1079px) {
-  .langtabs [role="tab"], .langtabs .langtab { padding-left: 7px; padding-right: 7px; }
+  .langtabs [role="tab"], .langtabs .langtab { padding-left: 4px; padding-right: 4px; min-width: 24px; letter-spacing: 0.1em; }
 }
 @media (max-width: 460px) {
-  .langtabs { gap: 1px; }
+  .nav .wrap { column-gap: 7px; }
+  .nav .brand { gap: 9px; }
+  .langtabs { gap: 0; padding: 2px; }
   .langtabs [role="tab"], .langtabs .langtab {
-    padding-left: 4px; padding-right: 4px;
+    padding-left: 3px; padding-right: 3px;
     min-width: 24px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -1081,10 +1093,10 @@ strong, b { font-weight: 600; }
 /* ------------------------------------------------------ language visibility */
 
 /* Only ever hide a language once JS has confirmed it is running.
-   With JS off, all six render stacked — every language on one page. */
+   With JS off, all seven render stacked — every language on one page. */
 html[data-js="on"] [data-lang]:not([data-lang-active]) { display: none; }
 
-/* Without JS the six languages stack, so give them a gold rule between them.
+/* Without JS the seven languages stack, so give them a gold rule between them.
    Scoped to the no-JS case: with JS on, the visible section must never inherit
    a stray border from a hidden sibling. */
 html:not([data-js="on"]) [data-lang] + [data-lang] {

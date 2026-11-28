@@ -1,7 +1,7 @@
 (function () {
   // Set first: styles.css only hides languages once this is present, so a
   // script error before this line (e.g. a parse failure) degrades to all
-  // six languages shown stacked, never to none. That covers failures
+  // seven languages shown stacked, never to none. That covers failures
   // BEFORE this line executes. Everything AFTER it runs inside the
   // try/catch below, whose catch removes this very attribute: it is what
   // authorises the stylesheet to hide any [data-lang] section, so any
@@ -18,10 +18,10 @@
   // privacy.html#top still select English. "english" is what the language
   // switcher now emits: #top sits on the <h1> (the skip-link target, which
   // should land on the heading), while #english sits on the <section> like
-  // #portugues, #espanol, #francais, #italiano and #deutsch — so every
-  // language scrolls to the same place.
-  var HASH = { portugues: "pt", espanol: "es", francais: "fr", italiano: "it", deutsch: "de", english: "en", top: "en" };
-  var LANG_ATTR = { en: "en", pt: "pt-BR", es: "es", fr: "fr", it: "it", de: "de" };
+  // #portugues, #espanol, #francais, #italiano, #deutsch and #polski — so
+  // every language scrolls to the same place.
+  var HASH = { portugues: "pt", espanol: "es", francais: "fr", italiano: "it", deutsch: "de", polski: "pl", english: "en", top: "en" };
+  var LANG_ATTR = { en: "en", pt: "pt-BR", es: "es", fr: "fr", it: "it", de: "de", pl: "pl" };
 
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
@@ -74,6 +74,7 @@
     if (n.indexOf("fr") === 0) return "fr";
     if (n.indexOf("it") === 0) return "it";
     if (n.indexOf("de") === 0) return "de";
+    if (n.indexOf("pl") === 0) return "pl";
     return "en";
   }
 
@@ -98,7 +99,7 @@
 
   // href -> language fragment, used both for the address bar and for rewriting
   // in-site links so the chosen language survives cross-page navigation.
-  var FRAG = { en: "#english", pt: "#portugues", es: "#espanol", fr: "#francais", it: "#italiano", de: "#deutsch" };
+  var FRAG = { en: "#english", pt: "#portugues", es: "#espanol", fr: "#francais", it: "#italiano", de: "#deutsch", pl: "#polski" };
 
   // Only the four multilingual content pages and impressum.html (one static
   // page, but its nav and footer follow the fragment). Matching by name
@@ -174,7 +175,7 @@
   } catch (err) {
     // Setup did not complete, so withdraw the authorisation data-js grants
     // the stylesheet to hide content: without it, the no-JS stylesheet
-    // branch takes over and all six languages render stacked, exactly
+    // branch takes over and all seven languages render stacked, exactly
     // the known-good degraded state this design already relies on for a
     // script that never ran at all. Never rethrow past this point.
     document.documentElement.removeAttribute("data-js");
