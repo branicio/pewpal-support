@@ -416,12 +416,13 @@ either.
   Little Office is in German beside the Latin and read aloud in the five: its feature card drops
   "read aloud" („Das Kleine Marianische Offizium“). When German recordings ship, add German to the
   read-aloud FAQ in all six sections and „vorgelesen“ to the German card and answers. (German
-  audio shipped with 1.12.0 build 41, `6c68176`, and the list named six.) **Polish's has not yet**
-  (Polish recordings not confirmed for 1.14.0): every read-aloud list still names six, the Polish
-  card is „Małe oficjum o Najświętszej Maryi Pannie” without „czytane na głos”, and the Polish
-  answer says the office is read in Polish beside the Latin and aloud in the six. When Polish
-  recordings ship, add Polish to the read-aloud FAQ in all seven sections and „czytane na głos”
-  to the Polish card and answer.
+  audio shipped with 1.12.0 build 41, `6c68176`, and the list named six.) **Polish's ships with
+  1.14.0** (the owner, 2026-11-28 19:15): branch `pl/site-audio` adds Polish to the read-aloud FAQ
+  in all seven sections, „czytane na głos” to the Polish card, and gives the Polish answer the
+  others' shape (read aloud „w języku aplikacji”, the seven listed). It is merged into `polish`
+  only once the Polish recordings are bundled in the app (Pew Pal `sync_officium.py`
+  `OFFICIUM_POLISH_RECORDINGS`); until then `polish` names six and says the Polish office is read
+  beside the Latin.
 - **The features grid holds nine cards on purpose.** `.grid` never shows more than three columns
   (1024px of content, `minmax(258px, 1fr)`), so nine fill it evenly and a tenth would sit alone on
   its row. In 1.9.0 the read-aloud Little Office took the Breviary card's place rather than
