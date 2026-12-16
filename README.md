@@ -1,6 +1,8 @@
 # Pew Pal — Support Site
 
-Static support and legal site for **Pew Pal**, the Catholic Mass companion app for iOS and Android.
+Static support and legal site for **Pew Pal**, the companion app for the Traditional Latin Mass (the 1962 Missal),
+with the Little Office of Our Lady, the Rosary and the devotions, for iOS and Android. Since Pew Pal 1.15.0 the app
+has no Novus Ordo tab, and the site describes the four-tab app.
 
 Plain HTML, no build step. Served by **GitHub Pages** from the `main` branch root
 (`source: main /`), so anything pushed to root is live within a minute:
@@ -382,8 +384,10 @@ either.
   `Marketing/legal-eu/eu_legal_texts.py`; its `pl` entries were proposed by the Polish cycle.
 - **Register.** The Italian body text is formal — "Lei", with the courtesy capital (Lei, La, Le,
   Suo/Sua) — as Italian legal and support text is, while the app and its Italian store listing say
-  "tu". The one exception is the home page tagline, which is the app's own paywall headline ("Il
-  tuo compagno per la Santa Messa"), as the Spanish tagline is informal beside a formal body.
+  "tu". The one exception is the home page tagline, which is the app's own paywall line ("Il tuo
+  compagno per la Messa tridentina" since Pew Pal 1.15.0). The Spanish tagline is no longer an
+  exception: it is the app's line in "usted" ("Su compañero para la Misa Tradicional en Latín"), as
+  the whole Spanish home page now is.
   **German is informal throughout** — „du“, lowercase (dich, dein, ihr), never „Sie“ — the register
   of the app, its German store listing and Apple's and Google's German help pages; the legal pages
   too. Germany-first: ß, „…“ quotes, `z. B.` with a space.
