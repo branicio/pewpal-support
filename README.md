@@ -2,7 +2,8 @@
 
 Static support and legal site for **Pew Pal**, the companion app for the Traditional Latin Mass (the 1962 Missal),
 with the Little Office of Our Lady, the Rosary and the devotions, for iOS and Android. Since Pew Pal 1.15.0 the app
-has no Novus Ordo tab, and the site describes the four-tab app.
+has no Novus Ordo tab; since 1.16.0 it has a free fifth tab, the Mass Guide, and the site describes the
+five-tab app.
 
 Plain HTML, no build step. Served by **GitHub Pages** from the `main` branch root
 (`source: main /`), so anything pushed to root is live within a minute:
@@ -430,7 +431,9 @@ either.
 - **The features grid holds nine cards on purpose.** `.grid` never shows more than three columns
   (1024px of content, `minmax(258px, 1fr)`), so nine fill it evenly and a tenth would sit alone on
   its row. In 1.9.0 the read-aloud Little Office took the Breviary card's place rather than
-  becoming a tenth card.
+  becoming a tenth card. In 1.16.0 the Mass Guide card ("Guide to the Mass", the screen's title in each
+  language) took the place of the Litany of Loreto and Fatima card, whose line moved into the Marian
+  Prayers card.
 - Outbound Apple/Google links are locale-specific — note that Apple's Portuguese privacy
   path is `/br/` for Brazil (`/pt/` is Portugal, and the old `/pt-br/` path 404s). French
   uses `apple.com/fr/legal/privacy/` (served `lang="fr-FR"`; the `legal/privacy/fr-ww/` path
